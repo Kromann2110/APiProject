@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.apiproject.controller.FoxController"
+      spacing="12" style="-fx-padding: 20;">
+
+    <Label text="Fox Configurator" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="Group Number:"       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="groupNumberField" promptText="e.g. 3"      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Test Begin Time:"    GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="testTimeField"  promptText="e.g. 1230"     GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Hunt Begin Time:"    GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="startTimeField" promptText="e.g. 1300"     GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Hunt Stop Time:"     GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="stopTimeField"  promptText="e.g. 1500"     GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Fox ID:"             GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="foxIdField"     promptText="e.g. A"        GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Frequency (Hz):"     GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="frequencyField" promptText="e.g. 434750"   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Repeat Period (min):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="periodField"    promptText="e.g. 5"        GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Fox Call (max 15):"  GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <TextField fx:id="foxCallField"   promptText="e.g. OZ7FOX"   GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Queue Commands" onAction="#handleQueueCommands"/>
+        <Button text="Execute All"    onAction="#handleExecuteAll"/>
+    </HBox>
+
+    <Label text="Queued Commands:"/>
+    <ListView fx:id="commandListView" prefHeight="150"/>
+
+    <Label fx:id="statusLabel" text="" style="-fx-text-fill: green;"/>
+
+</VBox>
